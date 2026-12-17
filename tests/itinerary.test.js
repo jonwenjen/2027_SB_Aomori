@@ -13,8 +13,9 @@ const day = n => data.days[n - 1];
 const text = n => [day(n).day_title, day(n).transit.summary].concat(day(n).transit.details).join('\n');
 
 // ── salon: decided on Day 1 ──────────────────────────────────────────
-t.check('Day 1 books the salon at 16:30', /16:30/.test(text(1)) && /LOVINA 4F/.test(text(1)));
-t.check('Day 1 carries a flight-delay fallback', /延誤/.test(text(1)) && /超過 1 小時/.test(text(1)));
+t.check('Day 1 books the salon at 17:00 for two', /剪染・17:00 進場（✅ 已預約 2 人）/.test(text(1)) && /LOVINA/.test(text(1)));
+t.check('Day 1 no longer plans a 16:30 start', !/16:30 進場/.test(text(1)));
+t.check('Day 1 carries a flight-delay fallback', /延誤/.test(text(1)) && /改約 Day 2 16:00/.test(text(1)));
 t.check('Day 2 no longer schedules the salon as the plan', !/★ 剪染/.test(text(2)));
 t.check('Day 2 rides the 09:25 bus (no 08時台 on weekdays)', /09:25/.test(text(2)) && !/08:30 青森市營/.test(text(2)));
 t.check('Day 2 returns on the 17:05 last bus', /17:05/.test(text(2)) && !/17:50 市營巴士/.test(text(2)));
@@ -40,13 +41,14 @@ t.check('八食中心 is not planned on Day 4 (closes 18:00)', !day(4).venue_ids
 
 // ── Day 5/6: 冬のおいらせ号 runs once each way ──────────────────────
 t.check('Day 5 rides the 13:20 冬のおいらせ号', /西口 13:20/.test(text(5)) && !/搭乘 09:35/.test(text(5)));
-t.check('Day 5 counts the ¥300 seat reservation', /¥300/.test(text(5)));
+t.check('Day 5 notes the seat fee is paid and the fare is paid on the bus', /便指定已付/.test(text(5)) && /下車時付/.test(text(5)));
 t.check('八食中心 moved to Day 5 morning', day(5).venue_ids.includes('hasshoku-center') && /八食中心/.test(text(5)));
 t.check('八食中心 is off Day 6', !day(6).venue_ids.includes('hasshoku-center'));
 const hs = data.venues.find(v => v.id === 'hasshoku-center');
 t.check('八食中心 venue points at Day 5 only', JSON.stringify(hs.days) === '[5]', JSON.stringify(hs.days));
 t.check('2027-02-13 is not a Wednesday (八食 closed Wed)', new Date(Date.UTC(2027, 1, 13)).getUTCDay() !== 3);
-t.check('Day 6 rides the 10:00 bus back', /10:00「冬のおいらせ号」/.test(text(6)));
+t.check('Day 6 boards the booked bus at the hotel at 10:10', /ホテル十和田荘 10:10/.test(text(6)) && /12:40/.test(text(6)));
+t.check('Day 5 bus drops at the hotel door at 15:55', /15:55 ホテル十和田荘/.test(text(5)) && /15:55 在 Hotel Towadaso 門口下車/.test(text(5)));
 t.check('Day 6 takes the 13:40 はやぶさ', /13:40/.test(text(6)));
 t.check('Day 6 connects to the 14:45 休暇村 shuttle', /14:45/.test(text(6)) && !/14:30 休暇村/.test(text(6)));
 t.check('the abolished 網張 bus is not offered as a fallback',
@@ -117,10 +119,16 @@ data.predeparture_checklist.forEach(g => g.items.forEach(i => { items[i.id] = i;
 for (const id of ['bk-late-checkin', 'bk-rental-day14', 'bk-taxi-day10', 'bk-okunakayama-shuttle',
                   'tt-ninohe-hayabusa', 'tt-hachinohe-hayabusa', 'tt-igr', 'tt-hakkoda-bus',
                   'tt-hirosaki', 'tt-okunakayama-night', 'op-taxfree',
-                  'bk-salon-verify', 'bk-enburi', 'bk-towadaso-dinner']) {
+                  'bk-enburi', 'bk-towadaso-dinner']) {
   t.check('checklist has ' + id, !!items[id]);
 }
 t.check('the luggage-forwarding item is gone', !items['bg-forward-day4']);
+t.check('the salon-verify item is gone now the booking is confirmed', !items['bk-salon-verify']);
+
+// The site is public: booking numbers and passenger names never go in the data.
+const raw = JSON.stringify(data);
+t.check('no booking numbers or passenger names in the public data',
+  !/BG\d{8}|45263611|YINGCHIA|WANG YING/i.test(raw));
 t.check('the ice-fall booking item links frozen-oirase.com',
   ((items['bk-icefall'] || {}).link || {}).url === 'https://frozen-oirase.com/');
 t.check('salon checklist item names Day 1', /Day 1/.test((items['bk-salon'] || {}).text || ''));
