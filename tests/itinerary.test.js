@@ -96,8 +96,10 @@ t.check('Day 3 evening is 弘前 as the plan, not a tip', /【★ 晚間・弘�
 t.check('Day 2 no longer carries a second 弘前 option', !/雪燈籠/.test(text(2)) && !day(2).venue_ids.includes('hirosaki-snow-lantern'));
 t.check('Day 4 does not forward luggage', !/行李減量|宅急便把大行李/.test(text(4)));
 t.check('Day 5 breakfast at 陸奥湊 is the plan', /【★ 早餐・陸奥湊/.test(text(5)));
-t.check('Day 5 books the lakeshore ice-fall night tour', /【★ 冰瀑夜間導覽/.test(text(5)) && /frozen-oirase\.com/.test(text(5)) && /17:15/.test(text(5)));
-t.check('Day 5 moves Towadaso dinner after the tour', /19:30 以後/.test(text(5)));
+t.check('Day 5 has the booked ice-fall night tour (Plan003)', /【★ 冰瀑夜間導覽.*已預約 2 人・Plan003/.test(text(5)));
+t.check('Day 5 tour picks up at the hotel at 17:25 and drops at 休屋北停車場 at 19:44',
+  /17:25 在 Hotel Towadaso 玄關附近上車/.test(text(5)) && /19:44 在休屋北停車場/.test(text(5)));
+t.check('Day 5 moves Towadaso dinner after the tour', /20:30 以後/.test(text(5)) && !/19:30 以後/.test(text(5)));
 t.check('Day 5 reaches the festival in time for the 20:00 fireworks', /20:00 冬花火/.test(text(5)));
 t.check('Day 11 えんぶり is the plan', /【★ 八戶えんぶり/.test(text(11)) && /【★ 回奧中山】/.test(text(11)));
 t.check('Day 14 evening projection mapping is the plan', /【★ 晚間・東京都廳光雕投影】/.test(text(14)));
@@ -128,7 +130,7 @@ t.check('the salon-verify item is gone now the booking is confirmed', !items['bk
 // The site is public: booking numbers and passenger names never go in the data.
 const raw = JSON.stringify(data);
 t.check('no booking numbers or passenger names in the public data',
-  !/BG\d{8}|45263611|YINGCHIA|WANG YING/i.test(raw));
+  !/BG\d{8}|45263611|TOW-\d+|YINGCHIA|WANG YING|Ying Chia/i.test(raw));
 t.check('the ice-fall booking item links frozen-oirase.com',
   ((items['bk-icefall'] || {}).link || {}).url === 'https://frozen-oirase.com/');
 t.check('salon checklist item names Day 1', /Day 1/.test((items['bk-salon'] || {}).text || ''));
