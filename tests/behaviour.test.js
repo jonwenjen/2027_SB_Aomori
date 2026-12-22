@@ -155,8 +155,9 @@ function check(name, pass, detail) {
   await page.waitForTimeout(200);
   check('rec group opens on click',
         await page.locator('#day-1 .rec-group-body').first().isVisible());
-  check('rec group has 10 items',
-        await page.locator('#day-1 .rec-group').first().locator('.rec-item').count() === 10);
+  check('rec group lists every restaurant of the day',
+        await page.locator('#day-1 .rec-group').first().locator('.rec-item').count() ===
+          DATA.days[0].recommendations.restaurant.length);
 
   // ---- checklist persistence
   check('progress starts at 0%', (await page.locator('#cl-pct').innerText()) === '0%');

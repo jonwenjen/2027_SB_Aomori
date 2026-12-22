@@ -616,7 +616,7 @@
       var recs = (day && day.recommendations) || {};
       CATEGORIES.forEach(function (cat) {
         (recs[cat[0]] || []).forEach(function (it) {
-          var key = cat[0] + '|' + (it.map_url || it.name);
+          var key = cat[0] + '|' + (it.map_url || '') + '|' + it.name;
           if (byKey[key]) {
             if (byKey[key].days.indexOf(n) < 0) byKey[key].days.push(n);
             return;
@@ -854,7 +854,7 @@
   }
 
   // ── days ────────────────────────────────────────────────────────
-  // Recommendations are 87% of the itinerary data (960 items). Building them
+  // Recommendations are most of the itinerary data. Building them
   // all at load put ~12k nodes in the DOM for lists that start collapsed, so
   // each group is filled the first time it is opened instead.
   var RECS = {};
@@ -882,6 +882,8 @@
             (daysLabel ? '<span class="rec-days">' + esc(daysLabel) + '</span>' : '') +
           '</span><span class="link-row">' + links + '</span></div>' +
           (it.highlights ? '<p class="rec-desc">' + esc(it.highlights) + '</p>' : '') +
+          (it.hours ? '<p class="rec-hours">時間：' + esc(it.hours) + '</p>' : '') +
+          (it.food_note ? '<p class="rec-hours">不吃牛、魚：' + esc(it.food_note) + '</p>' : '') +
         '</div>';
   }
 
@@ -912,7 +914,7 @@
     if (!groups) return '';
     return '<div class="recs">' +
       '<div class="recs-head"><strong>在地推薦名單</strong>' +
-      '<small>以 食べログ 高分榜・百名店為主，6 大類別各 10 選</small></div>' +
+      '<small>只列查得到來源的店；★ 是當天首選，時間以出發前公告為準</small></div>' +
       groups + '</div>';
   }
 

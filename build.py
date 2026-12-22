@@ -330,13 +330,14 @@ def build_map_csvs(data: dict) -> dict[str, str]:
         for day in data['days']:
             st = stay_of.get(day['day_number'])
             for it in (day.get('recommendations') or {}).get(key) or []:
-                q = map_query(it['map_url'])
+                # one shop can hold several picks, so the name is part of the key
+                q = (map_query(it['map_url']), it['name'])
                 row = merged.setdefault(q, {'it': it, 'areas': [], 'days': set()})
                 if st and st['area'] not in row['areas']:
                     row['areas'].append(st['area'])
                 row['days'].add(day['day_number'])
         rows = [head]
-        for q, row in merged.items():
+        for (q, _), row in merged.items():
             it = row['it']
             rows.append([it['name'], q, label, '・'.join(row['areas']), _days_label(row['days']),
                          it.get('highlights', ''), it.get('rating', ''),

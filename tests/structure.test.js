@@ -2,6 +2,11 @@
 // step formatting, and a DOM budget so the 12k-node load cannot creep back.
 const lib = require('./lib');
 const t = lib.suite('structure');
+const fs = require('fs');
+const path = require('path');
+// lists are as long as the places that could be checked, so count from the data
+const N3 = JSON.parse(fs.readFileSync(path.join(lib.ROOT, 'itinerary.json'), 'utf8'))
+  .days[2].recommendations.restaurant.length;
 
 (async () => {
   const b = await lib.launch();
@@ -21,15 +26,15 @@ const t = lib.suite('structure');
   const g = p.locator('#day-3 .rec-group').first();
   await g.locator('.rec-group-head').click();
   await p.waitForTimeout(150);
-  t.check('opening a group renders its 10 items', await g.locator('.rec-item').count() === 10,
+  t.check('opening a group renders all its items', await g.locator('.rec-item').count() === N3,
     await g.locator('.rec-item').count());
   await g.locator('.rec-group-head').click();
   await p.waitForTimeout(100);
   await g.locator('.rec-group-head').click();
   await p.waitForTimeout(150);
-  t.check('reopening does not render twice', await g.locator('.rec-item').count() === 10,
+  t.check('reopening does not render twice', await g.locator('.rec-item').count() === N3,
     await g.locator('.rec-item').count());
-  t.check('only the opened group was built', await p.locator('.rec-item').count() === 10);
+  t.check('only the opened group was built', await p.locator('.rec-item').count() === N3);
   const esc = await g.locator('.rec-item').first().innerHTML();
   t.check('lazily rendered items are escaped markup, not raw', !/<script/i.test(esc));
 

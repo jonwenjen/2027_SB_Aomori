@@ -861,6 +861,7 @@
     .tabelog-badge { border-color: var(--tabelog); }
   }
   .rec-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.78; max-width: 68ch; }
+  .rec-hours { font-size: 0.74rem; color: var(--dim); line-height: 1.7; max-width: 68ch; margin-top: 3px; }
 
   /* ── contingency ────────────────────────────────────────────── */
   .contingency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--line-2); border: 1px solid var(--line-2); }

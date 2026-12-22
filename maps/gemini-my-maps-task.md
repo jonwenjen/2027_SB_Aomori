@@ -13,7 +13,7 @@
 
 ## 1. 目標
 
-一張 Google My Maps，名為「2027 東北滑雪・在地推薦」，內含 7 個圖層（住宿 1 層＋在地推薦 6 大類各 1 層），共 906 個地點。每層一種顏色和圖示，分享設定為「知道連結的任何人可檢視」。完成後回報地圖 ID（`mid`）和定位失敗的地點。
+一張 Google My Maps，名為「2027 東北滑雪・在地推薦」，內含 7 個圖層（住宿 1 層＋在地推薦 6 大類各 1 層），共 310 個地點。每層一種顏色和圖示，分享設定為「知道連結的任何人可檢視」。完成後回報地圖 ID（`mid`）和定位失敗的地點。
 
 這張地圖會被嵌入行程網站 <https://jonwenjen.github.io/2027_SB_Aomori/> 的「住宿周邊地圖」區塊，並出現在使用者手機 Google 地圖 App 的「已儲存 › 地圖」。
 
@@ -29,12 +29,12 @@
 | # | 圖層名稱 | 檔案 | 地點數 | 顏色 | 圖示（在「更多圖示」搜尋） |
 | --- | --- | --- | ---: | --- | --- |
 | 1 | 00 住宿與停留點 | [00-住宿與停留點.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/00-%E4%BD%8F%E5%AE%BF%E8%88%87%E5%81%9C%E7%95%99%E9%BB%9E.csv) | 7 | 黑 `#000000` | Hotel / Lodging（床） |
-| 2 | 01 正餐名物 | [01-正餐名物.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/01-%E6%AD%A3%E9%A4%90%E5%90%8D%E7%89%A9.csv) | 149 | 紅 `#A52714` | Restaurant（刀叉） |
-| 3 | 02 甜點糕點 | [02-甜點糕點.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/02-%E7%94%9C%E9%BB%9E%E7%B3%95%E9%BB%9E.csv) | 151 | 粉 `#C2185B` | Cake / Cafe（蛋糕） |
-| 4 | 03 特色飲品・地酒 | [03-特色飲品地酒.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/03-%E7%89%B9%E8%89%B2%E9%A3%B2%E5%93%81%E5%9C%B0%E9%85%92.csv) | 150 | 棕 `#795548` | Bar / Drink（酒杯） |
-| 5 | 04 必買伴手禮 | [04-必買伴手禮.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/04-%E5%BF%85%E8%B2%B7%E4%BC%B4%E6%89%8B%E7%A6%AE.csv) | 154 | 紫 `#9C27B0` | Gift（禮物） |
-| 6 | 05 必逛店家・生活選物 | [05-必逛店家選物.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/05-%E5%BF%85%E9%80%9B%E5%BA%97%E5%AE%B6%E9%81%B8%E7%89%A9.csv) | 152 | 藍 `#0288D1` | Shopping（購物袋） |
-| 7 | 06 必訪景點 | [06-必訪景點.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/06-%E5%BF%85%E8%A8%AA%E6%99%AF%E9%BB%9E.csv) | 143 | 綠 `#097138` | Camera / Landmark（相機） |
+| 2 | 01 正餐名物 | [01-正餐名物.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/01-%E6%AD%A3%E9%A4%90%E5%90%8D%E7%89%A9.csv) | 57 | 紅 `#A52714` | Restaurant（刀叉） |
+| 3 | 02 甜點糕點 | [02-甜點糕點.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/02-%E7%94%9C%E9%BB%9E%E7%B3%95%E9%BB%9E.csv) | 44 | 粉 `#C2185B` | Cake / Cafe（蛋糕） |
+| 4 | 03 特色飲品・地酒 | [03-特色飲品地酒.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/03-%E7%89%B9%E8%89%B2%E9%A3%B2%E5%93%81%E5%9C%B0%E9%85%92.csv) | 47 | 棕 `#795548` | Bar / Drink（酒杯） |
+| 5 | 04 必買伴手禮 | [04-必買伴手禮.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/04-%E5%BF%85%E8%B2%B7%E4%BC%B4%E6%89%8B%E7%A6%AE.csv) | 44 | 紫 `#9C27B0` | Gift（禮物） |
+| 6 | 05 必逛店家・生活選物 | [05-必逛店家選物.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/05-%E5%BF%85%E9%80%9B%E5%BA%97%E5%AE%B6%E9%81%B8%E7%89%A9.csv) | 47 | 藍 `#0288D1` | Shopping（購物袋） |
+| 7 | 06 必訪景點 | [06-必訪景點.csv](https://jonwenjen.github.io/2027_SB_Aomori/maps/06-%E5%BF%85%E8%A8%AA%E6%99%AF%E9%BB%9E.csv) | 64 | 綠 `#097138` | Camera / Landmark（相機） |
 
 取得檔案的兩種方式，擇一：
 
@@ -87,12 +87,12 @@ share_url: <分享連結>
 
 圖層 | 預期 | 實際顯示 | 無法定位
 00 住宿與停留點 | 7 | ? | ?
-01 正餐名物 | 149 | ? | ?
-02 甜點糕點 | 151 | ? | ?
-03 特色飲品・地酒 | 150 | ? | ?
-04 必買伴手禮 | 154 | ? | ?
-05 必逛店家・生活選物 | 152 | ? | ?
-06 必訪景點 | 143 | ? | ?
+01 正餐名物 | 57 | ? | ?
+02 甜點糕點 | 44 | ? | ?
+03 特色飲品・地酒 | 47 | ? | ?
+04 必買伴手禮 | 44 | ? | ?
+05 必逛店家・生活選物 | 47 | ? | ?
+06 必訪景點 | 64 | ? | ?
 
 無法定位的列：
 - [圖層名稱] 名稱｜地點

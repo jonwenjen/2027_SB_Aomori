@@ -15,7 +15,7 @@ function placesOf(stay) {
   for (const n of stay.days) {
     const recs = data.days[n - 1].recommendations || {};
     for (const c of CATS) for (const it of recs[c] || []) {
-      const key = c + '|' + it.map_url;
+      const key = c + '|' + it.map_url + '|' + it.name;
       if (!seen.has(key)) seen.set(key, { cat: c, days: [] });
       if (!seen.get(key).days.includes(n)) seen.get(key).days.push(n);
     }
@@ -58,7 +58,7 @@ for (const f of files.slice(1)) {
 }
 t.check('every layer row has a name and a place to geocode', rowsOk);
 const uniqueAll = new Set();
-data.days.forEach(d => CATS.forEach(c => (d.recommendations?.[c] || []).forEach(it => uniqueAll.add(c + '|' + it.map_url))));
+data.days.forEach(d => CATS.forEach(c => (d.recommendations?.[c] || []).forEach(it => uniqueAll.add(c + '|' + it.map_url + '|' + it.name))));
 t.check('layers hold each recommended place exactly once', csvRows === uniqueAll.size, csvRows + ' vs ' + uniqueAll.size);
 
 // the agent brief is generated from the same CSVs, so its numbers match them
