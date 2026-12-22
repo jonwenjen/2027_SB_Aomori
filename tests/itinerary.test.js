@@ -2,7 +2,7 @@
 // These guard specific trip facts, so a later edit that quietly reverts one
 // (the salon back on Day 2, gear shipped twice, 八食中心 on a night it is
 // closed, a bus that does not run in winter) fails loudly instead of shipping.
-// Timetable facts were verified on 2026-10-08 against the 2025-26 winter
+// Timetable facts were re-checked on 2026-12-22; earlier pass 2026-10-08 against the 2025-26 winter
 // bus timetables and the 2026-03-14 rail timetables.
 const fs = require('fs');
 const lib = require('./lib');
@@ -99,7 +99,8 @@ t.check('Day 5 breakfast at 陸奥湊 is the plan', /【★ 早餐・陸奥湊/.
 t.check('Day 5 has the booked ice-fall night tour (Plan003)', /【★ 冰瀑夜間導覽.*已預約 2 人・Plan003/.test(text(5)));
 t.check('Day 5 tour picks up at the hotel at 17:25 and drops at 休屋北停車場 at 19:44',
   /17:25 在 Hotel Towadaso 玄關附近上車/.test(text(5)) && /19:44 在休屋北停車場/.test(text(5)));
-t.check('Day 5 moves Towadaso dinner after the tour', /20:30 以後/.test(text(5)) && !/19:30 以後/.test(text(5)));
+t.check('Day 5 eats at the festival before the tour, breakfast-only at Towadaso',
+  /16:10–17:05/.test(text(5)) && /只含早餐/.test(text(5)) && /20:30 以後/.test(text(5)));
 t.check('Day 5 reaches the festival in time for the 20:00 fireworks', /20:00 冬花火/.test(text(5)));
 t.check('Day 11 えんぶり is the plan', /【★ 八戶えんぶり/.test(text(11)) && /【★ 回奧中山】/.test(text(11)));
 t.check('Day 14 evening projection mapping is the plan', /【★ 晚間・東京都廳光雕投影】/.test(text(14)));
@@ -115,22 +116,39 @@ t.check('十和田湖冬物語 card shows the 2027 dates',
 t.check('Okunakayama card says night skiing is weekends only',
   vById['okunakayama'].notes.some(n => /週六日/.test(n)));
 
+// ── 2026-12-22 review: bookings, 2027 event schedules, corrected trains ─
+t.check('flight times are the ticketed ones',
+  data.flights[0].departure.time === '10:00' && data.flights[0].arrival.time === '14:30' && data.flights[1].arrival.time === '21:25');
+t.check('Day 14 and 15 stay at the booked Kadoya Hotel', [14, 15].every(n => /Kadoya/.test(day(n).stay)));
+t.check('Day 3 comes back on the 20:31, never the 20:18 (it leaves for 鰺ケ沢)',
+  /20:31 普通車（青森行）/.test(text(3)) && /不要搭 20:18/.test(text(3)));
+t.check('Day 5 knows the festival closes at 20:30', /11:00–20:30/.test(text(5)));
+t.check('Day 6 says the shuttle time on the booking has to be changed', /16:45 接駁，要搭 14:45/.test(text(6)));
+t.check('Day 9 leaves on the published 10:30 shuttle', /10:30 網張發/.test(text(9)) && !/10:15/.test(text(9)));
+t.check('Day 11 buys the 17:00 お庭えんぶり and still makes the 19:20',
+  /17:00–18:10・お庭えんぶり/.test(text(11)) && /18:34/.test(text(11)) && /19:20/.test(text(11)));
+t.check('Day 15 no longer plans the closed Do-Dodonpa', !/Do-Dodonpa/.test(text(15)) && /ZOKKON/.test(text(15)));
+t.check('Day 15 keeps the 河口湖 fireworks as an option, with the late return spelled out',
+  /另一個選擇・河口湖冬花火/.test(text(15)) && /23:55/.test(text(15)));
+t.check('Day 16 pop-up ends before the 13:08 N\'EX', /10:00–11:10/.test(text(16)));
+
 // ── checklist follows the schedule ───────────────────────────────────
 const items = {};
 data.predeparture_checklist.forEach(g => g.items.forEach(i => { items[i.id] = i; }));
 for (const id of ['bk-late-checkin', 'bk-rental-day14', 'bk-taxi-day10', 'bk-okunakayama-shuttle',
                   'tt-ninohe-hayabusa', 'tt-hachinohe-hayabusa', 'tt-igr', 'tt-hakkoda-bus',
                   'tt-hirosaki', 'tt-okunakayama-night', 'op-taxfree',
-                  'bk-enburi', 'bk-towadaso-dinner']) {
+                  'bk-enburi', 'bk-towadaso-dinner', 'bk-stay-towadaso', 'bk-stay-hachinohe', 'bk-amihari-tickets']) {
   t.check('checklist has ' + id, !!items[id]);
 }
 t.check('the luggage-forwarding item is gone', !items['bg-forward-day4']);
 t.check('the salon-verify item is gone now the booking is confirmed', !items['bk-salon-verify']);
 
 // The site is public: booking numbers and passenger names never go in the data.
-const raw = JSON.stringify(data);
+// Match the *shape* of a booking reference, so no real one has to appear here.
+const prose = JSON.stringify(data, (k, v) => (/^(url|tel|map_url|tabelog_url|fallback|link)$/.test(k) ? undefined : v));
 t.check('no booking numbers or passenger names in the public data',
-  !/BG\d{8}|45263611|TOW-\d+|YINGCHIA|WANG YING|Ying Chia/i.test(raw));
+  !/\b[A-Z]{2,3}-?\d{8,}\b|\b\d{8,}\b|(予約番号|預訂號碼|訂單編號|代表者名)/.test(prose));
 t.check('the ice-fall booking item links frozen-oirase.com',
   ((items['bk-icefall'] || {}).link || {}).url === 'https://frozen-oirase.com/');
 t.check('salon checklist item names Day 1', /Day 1/.test((items['bk-salon'] || {}).text || ''));
