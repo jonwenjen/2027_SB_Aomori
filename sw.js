@@ -10,7 +10,7 @@
 //   Open-Meteo       never cached -- a stale forecast shown as current is
 //                    worse than the panel's own "offline" message
 
-const VERSION = 'ac65591a2b08';
+const VERSION = '7c589e735061';
 const PAGE_CACHE = 'page-' + VERSION;
 const STATIC_CACHE = 'static-v1';
 const MAP_CACHE = 'maps-v1';
