@@ -9049,7 +9049,7 @@
         "summary": "新宿 13:08 JR 成田特快 N'EX ➔ 14:31 成田機場（第 1 航廈）➔ T1 取雪具 ➔ 海關免稅確認 ➔ UA837 17:50 飛返高雄",
         "details": [
           "09:40 先辦 Kadoya Hotel 退房（最晚 11:00），行李暫寄飯店櫃檯。",
-          "【★ 新宿快閃・三麗鷗夢幻飯店展（Hotel Floria Tokyo）】10:00–11:10，東急歌舞伎町塔（東急歌舞伎町タワー / Tokyu Kabukicho Tower）4F，從飯店步行約 12 分。11 個主題房間，參觀約 1 小時，平日成人 ¥2,400、時間指定制，展期到 2027/5/31。沒興趣就把這段留給伊勢丹或 Alpen TOKYO。",
+          "【★ 新宿快閃・三麗鷗夢幻飯店展（Hotel Floria Tokyo）】10:00–11:10，東急歌舞伎町塔（東急歌舞伎町タワー / Tokyu Kabukicho Tower）4F，從飯店步行約 12 分。11 個主題房間，參觀約 1 小時，平日成人 ¥2,400（當天現場也有賣），展期到 2027/5/31。沒興趣就把這段留給伊勢丹或 Alpen TOKYO。",
           "11:15–12:20 新宿最後採買補給。",
           "⚠️ 2026-11-01 起日本免稅改為「退稅制（リファンド方式）」：店內先付含稅價，出境時在機場的免稅手續端末刷護照，由海關確認帶出（綠燈即完成；紅燈要到檢查台出示商品）後才退稅。免稅品放隨身或託運前先完成確認、出境前不可拆封使用，購買日起 90 日內出境。",
           "12:30 返回飯店提領隨身行李，步行 5 分進入 JR 新宿站",
@@ -10928,6 +10928,11 @@
           "kind": "official"
         },
         {
+          "label": "青森市 活動頁",
+          "url": "https://www.city.aomori.aomori.jp/bunka_sports_kankou/kankou/1005278/1005296/1008116.html",
+          "kind": "status"
+        },
+        {
           "label": "Google 地圖",
           "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%B6%E3%81%9F%E3%81%AE%E5%AE%B6%20%E3%83%AF%E3%83%BB%E3%83%A9%E3%83%83%E3%82%BB%20%E8%A5%BF%E3%81%AE%E5%BA%83%E5%A0%B4%20%E9%9D%92%E6%A3%AE%E5%B8%82",
           "kind": "gmap"
@@ -10957,14 +10962,14 @@
         {
           "icon": "🕘",
           "label": "開放時間",
-          "value": "10:00–20:00",
-          "sub": "最後入場 19:30"
+          "value": "10:00–18:00",
+          "sub": "最後入場 17:30・會期中無休"
         },
         {
           "icon": "🎫",
           "label": "門票",
           "value": "¥2,400",
-          "sub": "平日成人・假日 ¥2,600・時間指定"
+          "sub": "平日成人・假日 ¥2,600"
         },
         {
           "icon": "⏱️",
@@ -10981,8 +10986,13 @@
       ],
       "links": [
         {
-          "label": "展覽介紹",
-          "url": "https://kodomomamablog.com/sanrio-charactersexhibition-hotel-floria-tokyo/",
+          "label": "官方網站",
+          "url": "https://floria-tokyo.jp/",
+          "kind": "official"
+        },
+        {
+          "label": "東急歌舞伎町塔公告",
+          "url": "https://www.tokyu-kabukicho-tower.jp/information/detail/?cd=000134",
           "kind": "status"
         },
         {
@@ -11329,7 +11339,7 @@
         },
         {
           "id": "bk-floria",
-          "text": "Day 16（2/24）三麗鷗 Hotel Floria Tokyo 10:00 場：要去的話已買時間指定票",
+          "text": "Day 16（2/24）三麗鷗 Hotel Floria Tokyo （10:00 開門）：要去的話已買票，或決定當天現場買",
           "when": "平日成人 ¥2,400；不去就把時間留給採買"
         }
       ]
