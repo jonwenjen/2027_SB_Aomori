@@ -99,7 +99,7 @@ t.check('Day 5 breakfast at 陸奥湊 is the plan', /【★ 早餐・陸奥湊/.
 t.check('Day 5 has the booked ice-fall night tour (Plan003)', /【★ 冰瀑夜間導覽.*已預約 2 人・Plan003/.test(text(5)));
 t.check('Day 5 tour picks up at the hotel at 17:25 and drops at 休屋北停車場 at 19:44',
   /17:25 在 Hotel Towadaso 玄關附近上車/.test(text(5)) && /19:44 在休屋北停車場/.test(text(5)));
-t.check('Day 5 eats at the festival before the tour, breakfast-only at Towadaso',
+t.check('Day 5 eats at the festival before the tour, and says what to do if the Towadaso booking includes dinner',
   /16:10–17:05/.test(text(5)) && /只含早餐/.test(text(5)) && /20:30 以後/.test(text(5)));
 t.check('Day 5 reaches the festival in time for the 20:00 fireworks', /20:00 冬花火/.test(text(5)));
 t.check('Day 11 えんぶり is the plan', /【★ 八戶えんぶり/.test(text(11)) && /【★ 回奧中山】/.test(text(11)));
