@@ -77,6 +77,7 @@ t.check('Day 16 N\'EX 13:08 reaches the airport at 14:31 for ¥3,330', /14:31/.t
 // ── 2026-10-19 review: newly published 2026-27 facts ─────────────────
 t.check('Day 3 says the Hakkoda bus is booked on WILLER (return needs none)',
   /WILLER/.test(text(3)) && /回程從纜車站／酸ヶ湯上車不用預約/.test(text(3)));
+t.check('Day 3 explains はっこうだ號 is the winter name of the line', /はっこうだ號就是這條線的冬季名稱/.test(text(3)) && /¥300/.test(text(3)));
 t.check('Day 3 offers 弘前城雪燈籠まつり after the 15:03 bus', /雪燈籠/.test(text(3)) && /16:45/.test(text(3)));
 t.check('Day 5 names the 2027 Winter Story dates (2/6–2/14)', /2\/6–2\/14/.test(text(5)));
 t.check('Day 5 offers 陸奥湊 breakfast on a Saturday', /陸奥湊/.test(text(5)) && /週六有開/.test(text(5)));
@@ -149,6 +150,8 @@ t.check('the salon-verify item is gone now the booking is confirmed', !items['bk
 const prose = JSON.stringify(data, (k, v) => (/^(url|tel|map_url|tabelog_url|fallback|link)$/.test(k) ? undefined : v));
 t.check('no booking numbers or passenger names in the public data',
   !/\b[A-Z]{2,3}-?\d{8,}\b|\b\d{8,}\b|(予約番号|預訂號碼|訂單編號|代表者名)/.test(prose));
+t.check('the Hakkoda bus checklist item links the official winter notice',
+  ((items['tt-hakkoda-bus'] || {}).link || {}).url === 'https://www.jrbustohoku.co.jp/information/1424/');
 t.check('the ice-fall booking item links frozen-oirase.com',
   ((items['bk-icefall'] || {}).link || {}).url === 'https://frozen-oirase.com/');
 t.check('salon checklist item names Day 1', /Day 1/.test((items['bk-salon'] || {}).text || ''));
