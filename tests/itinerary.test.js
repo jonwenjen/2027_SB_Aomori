@@ -50,7 +50,7 @@ t.check('2027-02-13 is not a Wednesday (八食 closed Wed)', new Date(Date.UTC(2
 t.check('Day 6 boards the booked bus at the hotel at 10:10', /ホテル十和田荘 10:10/.test(text(6)) && /12:40/.test(text(6)));
 t.check('Day 5 bus drops at the hotel door at 15:55', /15:55 ホテル十和田荘/.test(text(5)) && /15:55 在 Hotel Towadaso 門口下車/.test(text(5)));
 t.check('Day 6 takes the 13:40 はやぶさ', /13:40/.test(text(6)));
-t.check('Day 6 connects to the 14:45 休暇村 shuttle', /14:45/.test(text(6)) && !/14:30 休暇村/.test(text(6)));
+t.check('Day 6 connects to the 16:45 休暇村 shuttle', /盛岡站西口 16:45 休暇村/.test(text(6)) && !/14:[34][05] 休暇村/.test(text(6)));
 t.check('the abolished 網張 bus is not offered as a fallback',
   [6, 10].every(n => !/15:30 岩手縣交通|14:30 岩手縣交通/.test(text(n))));
 
@@ -123,7 +123,7 @@ t.check('Day 14 and 15 stay at the booked Kadoya Hotel', [14, 15].every(n => /Ka
 t.check('Day 3 comes back on the 20:31, never the 20:18 (it leaves for 鰺ケ沢)',
   /20:31 普通車（青森行）/.test(text(3)) && /不要搭 20:18/.test(text(3)));
 t.check('Day 5 knows the festival closes at 20:30', /11:00–20:30/.test(text(5)));
-t.check('Day 6 says the shuttle time on the booking has to be changed', /16:45 接駁，要搭 14:45/.test(text(6)));
+t.check('Day 6 fills the wait at Morioka before the 16:45 shuttle', /盛岡站 14:10–16:30/.test(text(6)) && /じゃじゃ麺/.test(text(6)));
 t.check('Day 9 leaves on the published 10:30 shuttle', /10:30 網張發/.test(text(9)) && !/10:15/.test(text(9)));
 t.check('Day 11 buys the 17:00 お庭えんぶり and still makes the 19:20',
   /17:00–18:10・お庭えんぶり/.test(text(11)) && /18:34/.test(text(11)) && /19:20/.test(text(11)));
